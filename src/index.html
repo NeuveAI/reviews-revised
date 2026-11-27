@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1a16">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{{FONTS}}">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<main id="audience" aria-roledescription="slide deck" aria-label="{{TITLE}}">
+  <div class="frame" id="frame">
+    <div class="stage" id="stage">
+{{SLIDES}}
+    </div>
+  </div>
+  <div class="hud" id="hud">
+    <button type="button" data-act="prev" aria-label="Previous">‹</button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <button type="button" data-act="next" aria-label="Next">›</button>
+    <button type="button" data-act="presenter" aria-label="Open presenter view" title="Presenter view (S)">Presenter</button>
+    <button type="button" data-act="fullscreen" aria-label="Full screen" title="Full screen (F)">Full screen</button>
+  </div>
+  <div class="blank" id="blank" hidden></div>
+</main>
+
+<div id="presenter" hidden>
+  <header class="p-bar">
+    <span class="p-title">{{TITLE}}</span>
+    <span class="p-pos" id="p-pos"></span>
+    <span class="p-timer"><span id="p-elapsed">0:00</span>
+      <button type="button" id="p-toggle">Start</button>
+      <button type="button" id="p-reset">Reset</button></span>
+    <span class="p-clock" id="p-clock"></span>
+  </header>
+  <div class="p-now" aria-label="Current slide"><div class="p-frame" id="p-now"></div><p class="p-step" id="p-step"></p></div>
+  <div class="p-next" aria-label="Next"><div class="p-label">Next</div><div class="p-frame" id="p-next"></div></div>
+  <div class="p-notes" aria-label="Speaker notes"><div class="p-label" id="p-section"></div><div id="p-notes" class="p-notes-body"></div></div>
+  <footer class="p-keys">→ / Space next · ← back · F full screen on the audience window · B blank · Notes size <button type="button" id="p-smaller">A−</button><button type="button" id="p-bigger">A+</button></footer>
+</div>
+
+<script id="notes-data" type="application/json">{{NOTES}}</script>
+<script src="player.js"></script>
+</body>
+</html>

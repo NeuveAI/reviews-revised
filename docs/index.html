@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>We have to talk about code reviews</title>
+<meta name="description" content="Agents write code faster than anyone can read it: a talk by Vinicius Dallacqua on why the pull request no longer fits and what code review becomes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="We have to talk about code reviews">
+<meta property="og:description" content="Agents write code faster than anyone can read it: a talk by Vinicius Dallacqua on why the pull request no longer fits and what code review becomes.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1a16">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<main id="audience" aria-roledescription="slide deck" aria-label="We have to talk about code reviews">
+  <div class="frame" id="frame">
+    <div class="stage" id="stage">
+<section data-index="0" id="cover" class="low" data-transition="fade">
+<img class="bleed" src="assets/9aeef701241a7bbef78de62ca93ed9c1.jpg" data-video="assets/28dbd5dc009b059e7e45b059a5a6e85c.mp4" alt="Paper cut-out plus signs, minus signs and a few magenta dots, cut from teal, ink, kraft, gold and printed cream paper, fly toward the viewer in stop-motion." style="width:1920px; height:1080px; object-fit:cover">
+<div aria-hidden="true" style="position:absolute; left:0; top:0; width:1920px; height:1080px; background:radial-gradient(ellipse 820px 300px at 1580px 130px, rgba(242,233,216,.72), rgba(242,233,216,0) 72%), linear-gradient(to right, rgba(242,233,216,.74) 0, rgba(242,233,216,.58) 44%, rgba(242,233,216,0) 74%)"></div>
+<img class="logo" src="assets/80f7c445e0456cbc01c64143b4b12e4a.svg" alt="Neuve" style="width:232px; height:64px; object-fit:contain">
+<div class="rise-2" style="position:absolute; right:128px; top:104px; display:flex; align-items:center; gap:28px"><img src="assets/6cdde63270a11e53200f386949ba3adc.png" alt="sthlm.js" style="width:250px; height:48px; object-fit:contain"><p class="mono" style="font-size:30px">+</p><img src="assets/492fcc7b93ac8a3c6187a4bcee8bade2.png" alt="Magello" style="width:224px; height:58px; object-fit:contain"></div>
+<div class="hrow rise" style="width:1500px">
+<h1>We have to talk about</h1>
+<h1 class="mark">code reviews</h1>
+</div>
+<p class="mono rise-2">Vinicius Dallacqua, sthlm.js</p>
+
+</section>
+<section data-index="1" id="hello" data-transition="fade">
+<img class="bleed" src="assets/eb22194bf609e7512e75332ac14b0e16.jpg" data-video="assets/077e887c4895d3adfd4a5eeedd4ff011.mp4" alt="A small teal handheld game console with a smiling face on its screen, rendered as a 3D toy, waving hello" style="width:1920px; height:1080px; object-fit:cover">
+<h2 class="rise">Olá. Hej. Hello.</h2>
+<p class="body rise-2" style="width:900px">Brazilian born, living in Sweden. Previously Spotify and Klarna. Consulting for Mpya Digital, currently on assignment at Schibsted.</p>
+<p class="body rise-3" style="width:900px">Also building Neuve, code review for agents and humans.</p>
+<div class="spacer"></div>
+<div style="display:flex; align-items:center; gap:72px">
+<img src="assets/80f7c445e0456cbc01c64143b4b12e4a.svg" alt="Neuve" style="width:232px; height:64px; object-fit:contain">
+<img src="assets/a8e3ad5ea3786b01904ac797070cfa4e.png" alt="Mpya Digital" style="width:170px; height:56px; object-fit:contain">
+<img src="assets/2574f757d099ab035619aaf5a7c216f9.svg" alt="Schibsted" style="width:231px; height:42px; object-fit:contain">
+</div>
+
+</section>
+<section data-index="2" id="we-all" class="center" style="background:#f5e5d5" data-transition="fade">
+<img class="bleed" src="assets/90690112b1bb2b549d5b8aa6daf74b6d.webp" alt="A printed cut-paper homage to the 1969 photograph of Margaret Hamilton beside the Apollo flight software listings: a woman in a teal dress and round glasses rests her hand on a stack of printouts as tall as she is. Beside her a dark desk holds a small lunar lander, a stamp, a magnifying glass and pencils. The top sheet of the stack is one long scroll of code that drapes down and runs out through an open door to a horizon with a sun and two cypress trees." style="width:1920px; height:1080px; object-fit:cover">
+<h2 class="rise" style="width:600px; font-size:92px">I would like to think we all read</h2>
+<div class="hrow rise-2" style="width:600px"><h2 class="mark" style="font-size:92px">every line</h2><h2 style="font-size:92px">we approve.</h2></div>
+<p class="mono fragment" style="font-size:32px; width:580px">At least that’s the lie we tell ourselves.</p>
+
+</section>
+<section data-index="3" id="sixty" class="low" style="background:#f0dfca" data-transition="fade">
+<img class="bleed" src="assets/24f6e9cc7652f2e9196ab6f12c68b48d.jpg" data-video="assets/16a6aa53c4e69d944f5a429eb8d0b1ea.mp4" alt="A paper stop-motion scene: a tired developer with a messy bun sits at a teal and black paper desk with a lamp and a steaming cup. Four tall, messy stacks of pull requests drop onto the desk one after another, slips marked with plus and minus signs, one of them magenta." style="width:1920px; height:1080px; object-fit:cover">
+<p class="num rise" style="color:#c63d8e">60</p>
+<p class="cap rise-2" style="width:700px;color:#1c1a16">pull requests a week, per developer</p>
+
+</section>
+<section data-index="4" id="twok" data-transition="fade">
+<img class="bleed" src="assets/f29ceae762f1c9c16fa41a02f21dbe20.jpg" data-video="assets/fe28e604d48c1c9b94a0e1b865eaf62e.mp4" alt="A relaxed yellow cartoon dog, rendered as a smooth 3D toy, whose body is stretched absurdly long across the whole slide, like a diff that keeps growing" style="width:1920px; height:1080px; object-fit:cover">
+<div class="hrow rise">
+<h2>A</h2>
+<h2 class="mark">2k diff</h2>
+<h2>in a matter of minutes</h2>
+</div>
+
+</section>
+<section data-index="5" id="flood" class="sourced" data-transition="fade">
+<img class="bleed" src="assets/1b7479c229dffa0875d0c24105ae7880.jpg" data-video="assets/6f9d52aacf51651197fa40b754e2cd35.mp4" alt="A floor of dots seen in perspective: a small teal patch at the front, then the whole floor fills with dots to the horizon, each dot one merged change." style="width:1920px; height:1080px; object-fit:cover">
+<div class="hrow rise">
+<h2 class="aqua">2,500</h2>
+<h2>to</h2>
+<h2 class="mark">30,000</h2>
+</div>
+<p class="cap rise-2" style="width:1100px">changes merged a day in one monorepo, May to September 2026</p>
+<p class="src">Source: Addy Osmani, “How the Claude Code team does code review”, 26 October 2026</p>
+
+</section>
+<section data-index="6" id="ninety" class="sourced center" style="gap:72px" data-transition="fade">
+<h3 class="rise">The Claude Code team, in their own numbers</h3>
+<div class="row" style="gap:64px">
+<div class="col fragment"><p class="num-m aqua">90%</p><p class="item-b" style="font-size:34px; width:460px; color:#3d3930">of Claude Code is written by Claude, roughly</p></div>
+<div class="col fragment"><p class="num-m aqua">2×</p><p class="item-b" style="font-size:34px; width:460px; color:#3d3930">more pull requests merged, June to September 2026</p></div>
+<div class="col fragment"><p class="num-m mark">−40%</p><p class="item-b" style="font-size:34px; width:460px; color:#3d3930">and more: the drop in the share that had to be reverted</p></div>
+</div>
+<p class="src">Source: Addy Osmani, “How the Claude Code team does code review”, 26 October 2026</p>
+
+</section>
+<section data-index="7" id="bottleneck" class="center" style="background:#f5e4d0" data-transition="fade">
+<img class="bleed" src="assets/7135c384ea12079282fcc3f2c95a3e31.webp" alt="A printed cut-paper scene: hundreds of paper slips marked with plus and minus signs pour into a teal funnel with a single spout. Three slips drop from it in a line, through a cone of pale gold light, to one small person at a desk reading a single slip under a lamp." style="width:1920px; height:1080px; object-fit:cover">
+<h2 class="rise" style="width:900px">Code is not the bottleneck.</h2>
+<h2 class="fragment aqua" style="width:900px">Making sure the right code is generated is.</h2>
+
+</section>
+<section data-index="8" id="coping" class="center" style="gap:96px" data-transition="fade">
+<div class="hrow rise"><h2>“There’s an</h2><h2 class="mark">agent</h2><h2>for that”</h2></div>
+<div class="row" style="gap:80px">
+<div class="col fragment"><p class="item-t" style="font-size:60px">Digests</p><p class="item-b" style="font-size:34px">An agent reads the change and tells you what it thinks happened.</p></div>
+<div class="col fragment"><p class="item-t" style="font-size:60px">Triage</p><p class="item-b" style="font-size:34px">A process decides which pull requests deserve a person.</p></div>
+<div class="col fragment"><p class="item-t" style="font-size:60px">Reviewer bots</p><p class="item-b" style="font-size:34px">An agent comments. Another agent answers. You get the notifications.</p></div>
+</div>
+
+</section>
+<section data-index="9" id="misses" data-transition="fade">
+<div style="display:flex; gap:112px; flex:1; align-items:center">
+<h2 class="rise" style="width:520px">What that misses</h2>
+<div style="display:flex; flex-direction:column; gap:56px; flex:1">
+<div class="fragment dim" style="display:flex; gap:44px; align-items:center"><p class="num-m aqua" style="font-size:128px; width:104px">1</p><p class="item-t" style="font-size:58px; flex:1">Validation has no natural surface</p></div>
+<div class="fragment dim" style="display:flex; gap:44px; align-items:center"><p class="num-m aqua" style="font-size:128px; width:104px">2</p><p class="item-t" style="font-size:58px; flex:1">Understanding the change is not an easy task</p></div>
+<div class="fragment dim" style="display:flex; gap:44px; align-items:center"><p class="num-m pink" style="font-size:128px; width:104px">3</p><p class="item-t" style="font-size:58px; flex:1">The pull request is not the right unit to triage</p></div>
+</div>
+</div>
+
+</section>
+<section data-index="10" id="loop" class="sourced low" style="background:#eddec9" data-transition="fade">
+<img class="bleed" src="assets/4eecd44694c85459444b841f62178fa2.webp" alt="A cut-paper scene at night: two small robots, one teal and one black, play table tennis with sheets of paper, each holding a round paddle. Arcs of small plus and minus signs trace the many trips over the net." style="width:1920px; height:1080px; object-fit:cover">
+<p class="num rise">50+</p>
+<p class="cap rise-2" style="width:700px">review rounds on one pull request, overnight. Nobody stopped them.</p>
+<p class="src" style="width:1000px">Source: Addy Osmani, “How the Claude Code team does code review”, 26 October 2026</p>
+
+</section>
+<section data-index="11" id="bankrupt" class="ink center" style="background:#221819" data-transition="fade">
+<img class="bleed" src="assets/4058a205695841709d0850e0ce4c891e.webp" alt="A paper diorama on black craft paper: a blank statue bust in profile, a low-relief paper sculpture in thick cream paper, shaded with teal marker stippling that clusters in the shadows and thins toward the light, with no face drawn on it and the top of its skull hinged open. A torrent of paper sheets marked with plus and minus signs pours straight into it, piling over the rim and spilling down the back." style="width:1920px; height:1080px; object-fit:cover">
+<h1 class="rise" style="width:800px">We are all bankrupt,</h1>
+<h1 class="voice rise-2 pink" style="font-size:176px"><i>cognitively</i></h1>
+
+</section>
+<section data-index="12" id="responsible" style="background:#e4d3bd; padding:80px 128px 128px; gap:28px" data-transition="fade">
+<img class="bleed" src="assets/11e334e0a3a927caec951ddc7278d81f.jpg" data-video="assets/3d8f1121e63eb7d83f14d166dfeca1a0.mp4" alt="A cut-paper stop-motion factory line in the spirit of a 1930s silent comedy: sheets of paper keep sliding out of a machine and along a cardboard conveyor belt that runs the whole width of the frame, in front of tall factory windows. One woman with a pen signs a sheet, lunges after the one that already got past her, and hurries back, always a beat behind. A dial on the wall is pinned at maximum." style="width:1920px; height:1080px; object-fit:cover">
+<div style="position:absolute; left:0; top:0; width:790px; height:548px; background:linear-gradient(to right, #e6d7bd 0, #e6d7bd 680px, rgba(230,215,189,0) 790px); -webkit-mask-image:linear-gradient(to bottom, #000 0, #000 440px, transparent 548px); mask-image:linear-gradient(to bottom, #000 0, #000 440px, transparent 548px)"></div>
+<h2 class="rise" style="font-size:54px; line-height:1.12; letter-spacing:-1.5px; width:585px; translate:-5px 0; box-sizing:border-box">“A person answers for every change that ships, whoever typed it.”</h2>
+<p class="rise-2" style="font-size:28px; line-height:1.35; color:#5c5446; width:560px">The Claude Code team, in Addy Osmani’s write-up</p>
+
+</section>
+<section data-index="13" id="primitive" style="background:#f4e0c9; padding:62px 128px 128px 64px" data-transition="fade">
+<img class="bleed" src="assets/a4638604426454576f270863d9ff68e1.jpg" alt="A cut-paper scene of two rooms side by side. On the left, a 1950s office: a man in a suit hands a woman one sheet of paper with “LGTM” handwritten beside its single box, already ticked in green, while a puzzled teenager with a skateboard looks on from the doorway. On the right, the present: the same sheet has grown taller than a person, a swarm of small robots on ladders keeps pinning grey, teal and gold pieces onto it, one magenta piece sits in the middle, and a lone reviewer stands at the foot of it with a pen by the same single box, as a white-haired inventor clutches his head." style="width:1920px; height:1080px; object-fit:cover">
+<div class="rise" style="display:flex; flex-direction:column; gap:10px">
+<h2 style="font-size:96px; letter-spacing:-3.5px">The pull request is not</h2>
+<div class="hrow" style="column-gap:26px"><h2 class="mark" style="font-size:96px; letter-spacing:-3.5px">the right primitive</h2><h2 style="font-size:96px; letter-spacing:-3.5px">anymore</h2></div>
+</div>
+
+</section>
+<section data-index="14" id="data" style="background:#f6e7d2" data-transition="fade">
+<img class="bleed" src="assets/00b55a88a111558b114b1eda09f75152.webp" alt="A flat printed illustration of a seascape: a teal sea covered in loose sheets of code changes, with added lines in teal and removed lines in magenta. An orange and white striped lighthouse with an orange cap, an orange walkway and a yellow lantern, in the colours of Chrome’s Lighthouse, stands on a dark rock headland, with two softly shaded cream clouds placed as in the Lighthouse logo, one across the tower’s left side just under its gallery and one tucked behind it beside the gallery, under the beam, and a thin fog over the headland and the horizon, and casts a pale gold beam across the sea, past three sailboats. Where the beam lands, a few sheets glow and are joined by lines of light, one of them magenta." style="width:1920px; height:1080px; object-fit:cover">
+<div class="rise" style="position:absolute; left:1000px; top:64px; width:820px; display:flex; flex-direction:column; gap:6px">
+<h2 style="font-size:92px">Code review is now</h2>
+<div class="hrow" style="column-gap:26px"><h2 style="font-size:92px">a</h2><h2 class="mark" style="font-size:92px">data</h2><h2 style="font-size:92px">problem</h2></div>
+</div>
+
+</section>
+<section data-index="15" id="importance" style="background:#fbecd8; gap:14px" data-transition="fade">
+<img class="bleed" src="assets/d60330efcd50c6e2c45e3e7d24dd5634.jpg" data-video="assets/dacdc4c41b38bee90f2e6fae1774a252.mp4" alt="A paper stop-motion globe turning slowly on cream paper: discs of teal, kraft, gold and black paper joined by taut thread. Most are small; a few are large. One large black disc is touched, and magenta spreads along its threads to every disc it reaches, then to a second large disc and its neighbours, before it all resets." style="width:1920px; height:1080px; object-fit:cover">
+<h2 class="rise" style="font-size:80px; white-space:nowrap">Not all code has the</h2>
+<div class="hrow rise-2"><h2 class="mark" style="font-size:80px; white-space:nowrap">same importance</h2></div>
+<div class="spacer"></div>
+<div style="display:flex; flex-direction:column; gap:22px; width:860px">
+<p class="item-t pink dim fragment" style="font-size:46px">Blast radius</p>
+<p class="item-t dim fragment" style="font-size:46px">History: outages, hot paths</p>
+<p class="item-t dim fragment" style="font-size:46px">Complexity curves</p>
+<p class="item-t dim fragment" style="font-size:46px">Structural importance</p>
+</div>
+
+</section>
+<section data-index="16" id="lanes" class="light" data-transition="fade">
+<h2 class="rise">Who should look at it?</h2>
+<div class="spacer"></div>
+<div style="display:grid; grid-template-columns:300px 1fr 1fr; grid-template-rows:60px auto auto; gap:20px">
+<div></div>
+<p class="mono" style="align-self:end">easy to validate</p>
+<p class="mono" style="align-self:end">hard to validate</p>
+<p class="mono" style="align-self:center">low complexity</p>
+<div class="fragment" style="background:#e9e5db; border-radius:14px; padding:32px 36px; display:flex; flex-direction:column; justify-content:center; gap:8px"><p class="item-t">Static automation, or an agent</p><p class="item-b">Checks cover it. Nobody waits.</p></div>
+<div class="fragment" style="background:#f5f0ca; border-radius:14px; padding:32px 36px; display:flex; flex-direction:column; justify-content:center; gap:8px"><p class="item-t">Human-suggested</p><p class="item-b">Arrives already reviewed by an agent.</p></div>
+<p class="mono" style="align-self:center">high complexity</p>
+<div class="fragment" style="background:#dff3e6; border-radius:14px; padding:32px 36px; display:flex; flex-direction:column; justify-content:center; gap:8px"><p class="item-t">An agent, or human-suggested</p><p class="item-b">Hard to write, simple to prove.</p></div>
+<div class="fragment" style="background:#c63d8e; color:#faf8f3; border-radius:14px; padding:32px 36px; display:flex; flex-direction:column; justify-content:center; gap:8px"><p class="item-t">Human-required</p><p class="item-b" style="color:#fce8f7">The agent prepares. It never approves.</p></div>
+</div>
+
+</section>
+<section data-index="17" id="verify" class="center" style="background:#eddab9; gap:8px" data-transition="fade">
+<img class="bleed" src="assets/882973e46812079408b946313d29d866.webp" alt="A cut-paper scene: a person stands with one hand at his chin, looking at a small machine running by itself beside its evidence on the wall: a photograph, a strip of film, a checklist with one item still open, and printed tape piling up on the floor. A magnifying glass lies discarded on the floor." style="width:1920px; height:1080px; object-fit:cover">
+<h2 class="rise" style="font-size:100px; width:820px">From assessing<br>the code</h2>
+<h2 class="fragment" style="font-size:100px; width:820px">to <span class="pink">verifying</span><br>the changes</h2>
+
+</section>
+<section data-index="18" id="viz" style="background:#f5e3ce; padding:80px 128px 128px; gap:4px" data-transition="fade">
+<img class="bleed" src="assets/77e7c5f5773bcce98354a408454dc535.webp" alt="A printed cut-paper picture of a weaver at a loom. On the left, a big tangled ball of teal thread with one magenta thread winding through it. A smiling weaver sits on a stool holding a shuttle; the magenta thread runs from the tangle through the shuttle to the loom. On the loom the thread is woven into a flame chart: a row of tasks along the top, each with its calls hanging beneath it, left-aligned and never wider than their parent. Most stacks are teal and shallow; the first one, where the magenta thread arrives, is magenta, the widest and the deepest." style="width:1920px; height:1080px; object-fit:cover">
+<h2 class="rise" style="font-size:78px; letter-spacing:-2px">Like every data problem before it,</h2>
+<div class="hrow rise"><h2 style="font-size:78px; letter-spacing:-2px">this one needs</h2><h2 class="mark" style="font-size:78px; letter-spacing:-2px">the right visualization</h2></div>
+
+</section>
+<section data-index="19" id="context" style="background:#fde9da" data-transition="fade">
+<img class="bleed" src="assets/1ea57c2916bdcdfcc4a9586075a9bfe0.jpg" alt="A cut-paper cutaway of the ground. Above it, a small sprout with plus and minus leaves stands in the light of a lantern held by a kneeling person, with a small cream robot beside them. Below, through layers of soil, the sprout’s roots reach five buried things: a ticket stub, a calendar leaf, a checklist with one tick, three linked cards and a stamped photograph. A tiny snail waves from the far left." style="width:1920px; height:1080px; object-fit:cover">
+<div class="hrow rise">
+<h2>Change, attributed to</h2>
+<h2 class="mark">context</h2>
+</div>
+<p class="body fragment">For us. And for the agents too.</p>
+
+</section>
+<section data-index="20" id="neuve" class="center" style="gap:28px" data-transition="fade">
+<img class="rise-2" src="assets/a5791d6aab3738983d4cd4b995ac3968.png" alt="The top of a human-required review unit on Neuve’s review desk, from Neuve’s own work: “Stable attachment actions across composer renders”. Beside its title, the dial’s ticks. Below, how the behaviour changed in plain words, Before beside After, with links to the code that does it, then two terms explained, Attachment actions and Drop target, and the first lines of the diff." style="position:absolute; left:872px; top:226px; width:988px; height:629px">
+<img src="assets/80f7c445e0456cbc01c64143b4b12e4a.svg" alt="Neuve" style="width:232px; height:64px; object-fit:contain">
+<h2 class="rise" style="font-size:84px; width:700px; margin-top:44px">Large code changes never felt</h2>
+<div class="hrow rise"><h2 class="mark" style="font-size:84px">so small</h2></div>
+<p class="body rise-2" style="font-size:36px; width:660px; margin-top:16px">Focus only on parts that require human attention or approval, with the certainty your codebase deserves.</p>
+
+</section>
+<section data-index="21" id="desk-b" data-transition="fade">
+<img class="bleed" src="assets/83ccd74c9be8b4accd2c6c718bc2fb1c.png" data-video="assets/c57e8471d828d2c14a9c26e041d9435c.mp4" alt="How much do you need explained? Below the question, a dial with four stops, Facts, Briefed, Explained and Guided, steps from one stop to the next, with a line beside it saying what that stop gives you. Under it, one review unit from Neuve’s own work, “Stable attachment actions across composer renders”, changes with each stop: a one-line fact and the small diff, then a short briefing above it, then the behaviour before and after in plain words with two terms explained, then the scope it must meet, item by item, with what the evidence shows and a suggested review." style="width:1920px; height:1080px; object-fit:cover">
+
+</section>
+<section data-index="22" id="proof" class="center" style="gap:28px" data-transition="fade">
+<img class="rise-2" src="assets/7d9666169b6fee274996af5e01cbe951.png" alt="The “Done when” card of a human-required unit on Neuve’s review desk at the Guided stop, for the ticket “Index writes fail when the database is busy”. Three items: index writes retry when the database is busy, done, with its source lines; cancelling a request stops index work, not done; the busy path is covered by a test, no evidence. Below, the blast radius (callers see a new error) and a suggested review: request changes, two of three not done." style="position:absolute; left:872px; top:170px; width:988px; height:740px">
+<div class="hrow rise">
+<h2 class="mark" style="font-size:84px">Done when</h2>
+</div>
+<p class="body rise-2" style="font-size:36px; width:660px; margin-top:16px">Scope is read before the work starts. Proof is recorded with the work.</p>
+<div style="display:flex; flex-direction:column; gap:14px; width:700px; margin-top:56px">
+<p class="item-t green fragment">Done</p>
+<p class="item-t pink fragment">Not done</p>
+<p class="item-t gold fragment">No evidence</p>
+</div>
+
+</section>
+<section data-index="23" id="dogfood" data-transition="fade">
+<img class="bleed" src="assets/65528550cb4f3cf0ce1678bd06f7834b.jpg" data-video="assets/5e4f5b4a5f7149a8df00ef53c0ea5327.mp4" alt="The teal console and the yellow dog, rendered as smooth 3D toys, fast asleep leaning on each other" style="width:1920px; height:1080px; object-fit:cover">
+<h2 class="rise">How Neuve gets built</h2>
+<div class="spacer"></div>
+<div style="display:flex; flex-direction:column; gap:26px; width:820px">
+<div class="rule-top fragment"><p class="item-t">One implementer</p><p class="item-b">An agent that opens by reading the scope.</p></div>
+<div class="rule-top fragment"><p class="item-t">One independent reviewer</p><p class="item-b">A separate session, with fresh context.</p></div>
+<div class="rule-top fragment"><p class="item-t">One person, where it counts</p><p class="item-b">Called only for what is human-required.</p></div>
+</div>
+
+</section>
+<section data-index="24" id="multiplayer" class="low" style="background:#f9e1d0; padding:128px 128px 96px; gap:8px" data-transition="fade">
+<img class="bleed" src="assets/9c0e2da3bf9c95981120049f5afd3fbc.jpg" data-video="assets/ce28bf3eee1435ea03b341ebd81bb8c0.mp4" alt="A cut-paper cutaway of one warm room: three smiling people and three small robots sit around a big shared table, working on the same sheet together, one person happily pointing at a magenta piece. A small teal console stands on the table with its back to us. At the back wall a robot in a loosened tie gestures wildly at a pinboard of notes and photos joined by taut magenta strings. Outside the window a yellow dog hauls himself up into view, paws first, and squints into the room with narrowed, suspicious eyes." style="width:1920px; height:1080px; object-fit:cover">
+<h2 class="rise" style="font-size:124px">People and agents,</h2>
+<div class="hrow rise-2"><h2 class="mark" style="font-size:124px">in the same room</h2></div>
+
+</section>
+<section data-index="25" id="ace" class="sourced center" style="gap:28px" data-transition="fade">
+<h2 class="rise">Ace</h2>
+<p class="body rise-2" style="width:1200px">Channels where people and agents work side by side.</p>
+<div class="row" style="gap:56px; margin-top:64px">
+<div class="col fragment"><p class="item-t">Threads</p><p class="item-b">Where people write.</p></div>
+<div class="col fragment"><p class="item-t">A work log</p><p class="item-b">Read-only, written by the agents.</p></div>
+<div class="col fragment"><p class="item-t">A work lane</p><p class="item-b">One per chat: its own branch, its own worktree.</p></div>
+<div class="col fragment"><p class="item-t pink" style="color:#1c1a16">A Review tab</p><p class="item-b">The review desk, inside the channel.</p></div>
+</div>
+<p class="src">Open source, from GitHub Next: githubnext/ace</p>
+
+</section>
+<section data-index="26" id="board" class="sourced" data-transition="fade">
+<div style="display:flex; gap:72px; flex:1; align-items:center">
+<div style="display:flex; flex-direction:column; gap:40px; flex:1">
+<h2 class="rise">Vercel Board</h2>
+<p class="body rise-2" style="width:860px">A shared message board, in channels and threads, for fleets of agents and the people around them.</p>
+<div class="col fragment" style="flex:none; gap:10px; margin-top:16px"><p class="item-t" style="font-size:46px">Claim. Post. Hand off.</p><p class="item-b" style="width:860px">Agents take a task, report on it and ask for a review, from any harness.</p></div>
+<div class="col fragment" style="flex:none; gap:10px"><p class="item-t" style="font-size:46px">Synced with Slack and GitHub</p><p class="item-b">People answer where they already are.</p></div>
+</div>
+<div class="col fragment" style="flex:none; width:620px; gap:24px"><p class="num-m aqua" style="font-size:176px; letter-spacing:-6px; white-space:nowrap">50%+</p><p class="item-b" style="font-size:34px; width:520px">of pull requests merged by v0’s software factory, rebuilt on Board</p></div>
+</div>
+<p class="src">Source: Vercel, “Introducing Vercel Board”, November 2026</p>
+
+</section>
+<section data-index="27" id="poteto" class="sourced center" style="gap:24px" data-transition="fade">
+<h2 class="rise" style="font-size:92px; width:1500px">“All Code Is Slop (Except Mine)”</h2>
+<p class="body rise-2" style="font-size:36px; width:1200px">Lauren Tan, poteto, at AI Engineer CODE 2026</p>
+<div class="row" style="gap:88px; margin-top:80px">
+<div class="col fragment"><p class="num-m" style="font-size:148px; letter-spacing:-5px; white-space:nowrap">11,000</p><p class="item-b" style="font-size:32px; width:420px">pull requests shipped by her team in a month</p></div>
+<div class="col fragment"><p class="num-m aqua" style="font-size:148px; letter-spacing:-5px; white-space:nowrap">~0.5%</p><p class="item-b" style="font-size:32px; width:420px">of them reverted</p></div>
+<div class="col fragment"><p class="num-m pink" style="font-size:148px; letter-spacing:-5px; white-space:nowrap">Last</p><p class="item-b" style="font-size:32px; width:440px">where human review sits in her pyramid, after the codebase, checks, verification and written rules</p></div>
+</div>
+<p class="src">Figures from her talk, as reported by XiaoHu.AI, 15 November 2026</p>
+
+</section>
+<section data-index="28" id="open-channel" class="sourced" style="background:#f4dbbd; gap:32px" data-transition="fade">
+<img class="bleed" src="assets/bb584de34b825f4187393cd1c5f10261.jpg" data-video="assets/d204701f44aad1e9f54710fcb4a706d9.mp4" alt="A cut-paper fork in the road, after the well-known meme, fading into the paper on the left. A person and a small robot carrying a stack of paper stand before a signpost where the path splits. The left path winds up green hills to a tidy house under a sun whose paper rays turn. The right path climbs a dark cliff to a locked gate with a heap of abandoned paper in front of it, under a drifting storm cloud and paper lightning." style="width:1920px; height:1080px; object-fit:cover">
+<h2 class="rise" style="width:600px; font-size:76px">Change course early in the thread, not at the end of the pull request</h2>
+<p class="body fragment" style="width:580px; font-size:34px">Review moves into the conversation, while the work is still cheap to change.</p>
+<p class="src" style="width:560px">After Addy Osmani, “How the Claude Code team does code review”, 26 October 2026</p>
+
+</section>
+<section data-index="29" id="takeaways" class="ink" data-transition="fade">
+<div style="display:flex; gap:96px; flex:1; align-items:center">
+<h2 class="rise" style="width:586px;flex:0 0 auto;min-height:249px;translate:-26px -14px;box-sizing:border-box">What to take home</h2>
+<div style="display:flex; flex-direction:column; gap:72px; flex:1">
+<div class="fragment" style="display:flex; gap:40px; align-items:flex-start"><p class="num-m " style="font-size:104px;letter-spacing:-4px;line-height:1;width:330px;text-box:trim-both cap alphabetic;transform:translate(11px, -13px);color:#ecdf9f">Scope</p><p class="item-b" style="font-size:36px;line-height:1.3;flex:1;text-box:trim-both cap alphabetic;color:#ffffff">Say what done means before the work starts.</p></div>
+<div class="fragment" style="display:flex; gap:40px; align-items:flex-start"><p class="num-m " style="font-size:104px;letter-spacing:-4px;line-height:1;width:330px;text-box:trim-both cap alphabetic;transform:translate(11px, -15px);color:#ecdf9f">Prove</p><p class="item-b" style="font-size:36px;line-height:1.3;flex:1;text-box:trim-both cap alphabetic;transform:translate(0, 23px);color:#ffffff">Ask for evidence, not for a claim.</p></div>
+<div class="fragment" style="display:flex; gap:40px; align-items:flex-start"><p class="num-m " style="font-size:104px;letter-spacing:-4px;line-height:1;width:330px;text-box:trim-both cap alphabetic;transform:translate(11px, 0);color:#ecdf9f">Route</p><p class="item-b" style="font-size:36px;line-height:1.3;flex:1;text-box:trim-both cap alphabetic;transform:translate(0, 38px);color:#ffffff">Let the change decide who looks.</p></div>
+<div class="fragment" style="display:flex; gap:40px; align-items:flex-start"><p class="num-m pink" style="font-size:104px;letter-spacing:-4px;line-height:1;width:330px;text-box:trim-both cap alphabetic;transform:translate(11px, 3px);color:#ecdf9f">Verify</p><p class="item-b" style="font-size:36px;line-height:1.3;flex:1;text-box:trim-both cap alphabetic;transform:translate(0, 43px);color:#ffffff">Read the changes as a system.</p></div>
+</div>
+</div>
+
+</section>
+<section data-index="30" id="thanks" class="low" style="background:#f7f2ea">
+<img class="bleed" src="assets/4595eb500b65937bad60c97d0b577f6a.jpg" data-video="assets/e3179c87ec95a3940bc6ecb951e3202b.mp4" alt="The teal console and the yellow dog standing side by side, rendered as smooth 3D toys, both waving goodbye" style="width:1920px; height:1080px; object-fit:cover">
+<img class="logo" src="assets/80f7c445e0456cbc01c64143b4b12e4a.svg" alt="Neuve" style="width:232px; height:64px; object-fit:contain">
+<h2 class="rise" style="width:700px">That was about it.</h2>
+<div class="hrow rise-2"><h2 class="mark">Thank you.</h2></div>
+<p class="mono rise-3" style="font-size:30px; width:760px">neuve.ai   @WebTwitr   webx.bsky.social</p>
+
+</section>
+    </div>
+  </div>
+  <div class="hud" id="hud">
+    <button type="button" data-act="prev" aria-label="Previous">‹</button>
+    <span class="count" id="count" aria-live="polite"></span>
+    <button type="button" data-act="next" aria-label="Next">›</button>
+    <button type="button" data-act="presenter" aria-label="Open presenter view" title="Presenter view (S)">Presenter</button>
+    <button type="button" data-act="fullscreen" aria-label="Full screen" title="Full screen (F)">Full screen</button>
+  </div>
+  <div class="blank" id="blank" hidden></div>
+</main>
+
+<div id="presenter" hidden>
+  <header class="p-bar">
+    <span class="p-title">We have to talk about code reviews</span>
+    <span class="p-pos" id="p-pos"></span>
+    <span class="p-timer"><span id="p-elapsed">0:00</span>
+      <button type="button" id="p-toggle">Start</button>
+      <button type="button" id="p-reset">Reset</button></span>
+    <span class="p-clock" id="p-clock"></span>
+  </header>
+  <div class="p-now" aria-label="Current slide"><div class="p-frame" id="p-now"></div><p class="p-step" id="p-step"></p></div>
+  <div class="p-next" aria-label="Next"><div class="p-label">Next</div><div class="p-frame" id="p-next"></div></div>
+  <div class="p-notes" aria-label="Speaker notes"><div class="p-label" id="p-section"></div><div id="p-notes" class="p-notes-body"></div></div>
+  <footer class="p-keys">→ / Space next · ← back · F full screen on the audience window · B blank · Notes size <button type="button" id="p-smaller">A−</button><button type="button" id="p-bigger">A+</button></footer>
+</div>
+
+<script id="notes-data" type="application/json">[{"id": "cover", "notes": "[Walk on while the plus and minus signs are still flying at the room. Let it run for a few seconds before saying anything.]\n\nSo. Today I’m going to be talking about code reviews. And yes, I know. Nobody ever walked into a conference room excited about code reviews, right? It’s the vegetables of our job.\n\nBut look at this screen for a second. Every one of those is a changed line. A plus, something was added. A minus, something was removed. And every now and then, there’s a pink dot. The pink one is the one that actually needs you. Hold that thought, because the whole talk is about finding the pink one.\n\nThis is not going to be a deep technical talk. It’s a talk about a conversation we have been avoiding as an industry. So, we have to talk.", "section": "Who is talking and why we all need this conversation."}, {"id": "hello", "notes": "Yes, my name is Vinicius. And yes, I’m still originally from Brazil, and still living in Sweden. Nothing changed there. The weather also did not change, in case you were wondering.\n\nI’ve spent many years working on web performance, at Spotify, at Klarna, and some of you may have seen me on this stage talking about frames and long tasks. So you may be asking, what is the performance guy doing talking about code review?\n\nThese days I’m a consultant with Mpya Digital, and right now I’m on assignment at Schibsted.\n\nAnd since early 2026 I’ve also been building something called Neuve. It’s a code review tool, for agents and for humans. And this little friend here is going to keep us company, because I can’t do a talk without one. He reviews code too. He’s very thorough. He’s also very tired.\n\nSo let’s take a look at why.", "section": ""}, {"id": "we-all", "notes": "So. I would like to think that we all read every single line that we approve. Right? We open the pull request, we read it top to bottom, we understand it, and then we press the green button.\n\n[Point at the picture.] Some of you recognise her. That’s Margaret Hamilton, 1969, standing next to the code her team wrote for the Apollo guidance computer. Printed. The stack is as tall as she is. And somebody read every line of that, because it was going to the Moon with three people on top of it.\n\n[For the ones who spot it.] The little lunar lander on her desk. That code landed one of those on the Moon. That’s what reading every line bought.\n\nTrue heroic stuff. But that was humans writing software at human speed. Now look at the top sheet. It doesn’t end. It runs down the stack, across the floor and out the door.\n\n[Click.]\n\nToday? At least that’s the lie we tell ourselves.\n\nI don’t know how many of you have approved something this month that you did not fully read. You don’t need to raise your hand, this is a safe space. But if you’re like me, the honest answer is not zero. And that was already true before the agents showed up. So let’s take a look at what happened when they did.", "section": ""}, {"id": "sixty", "notes": "[Arrive on an empty desk. One tired person, a lamp, a coffee. Then the stacks drop, one, two, three, four. Wait for the fourth before you speak.]\n\nSixty. Sixty pull requests a week, per developer.\n\nThat’s twelve a day. That’s one every forty minutes, if you don’t have lunch. And that’s one developer. Now multiply that by your team, and then remember that somebody on the other side is supposed to review each one of those. That’s the person behind the towers.\n\nAnd look closely, there’s one pink sheet in there. Remember the pink one.\n\n[Say here where your number comes from, in one sentence, so nobody has to wonder.]\n\nSo the SDLC, the whole life cycle we all learned, has been turned upside-down. And we are, all of us, people and companies, struggling to keep up.", "section": "Agents changed how much code arrives, and writing it stopped being the bottleneck."}, {"id": "twok", "notes": "Because an agent can now spin up a two thousand line diff in a matter of minutes.\n\nAnd a diff that size is a bit like this guy. It starts as a normal dog, a reasonable change, you know, add a field to a form. And then it stretches. And it stretches. And by the time it reaches you, it goes around the building twice and you can’t see where the tail is anymore.\n\n[Beat.]\n\nThe thing is, look at his face. He is very relaxed about it. The agent is always relaxed about it. It’s you, at the other end, who is not relaxed.\n\nSo that’s the individual experience. But let’s zoom out, and look at what this means at the scale of a whole company.", "section": ""}, {"id": "flood", "notes": "So this is Anthropic. In October 2026, Addy Osmani published an article on how the Claude Code team does code review, and there’s a number in there that I can’t stop thinking about.\n\nIn May 2026, their monorepo was merging around two and a half thousand changes a day. That’s the little teal patch at the front. Every dot is one change.\n\n[Wait for the floor to fill.]\n\nBy September, it was over thirty thousand. A day.\n\nNow, I don’t know how many of you work at a company merging thirty thousand changes a day. Probably not many. But the curve, the shape of this, that’s coming for all of us. And nobody, nobody, is reading thirty thousand changes line by line.", "section": ""}, {"id": "ninety", "notes": "And the same article has three more numbers, from the Claude Code team itself.\n\n[Click.] Around ninety percent of the code for Claude Code is written by Claude.\n\n[Click.] Between June and September, the number of pull requests they merged more than doubled.\n\n[Click.] And here’s the one that matters. In that same period, the share of pull requests that had to be reverted went down, by more than forty percent.\n\nSo more code, written by agents, and fewer mistakes reaching production. Which means it can be done. They did not stop reviewing. What they did was stop pretending that a person reading every line was the thing keeping them safe. And that’s a very, very different thing.", "section": ""}, {"id": "bottleneck", "notes": "So, code is not the bottleneck anymore. I think we can all agree on that one. Writing it got cheap. That’s the top of the funnel, and it’s raining.\n\n[Click.]\n\nMaking sure that the right code is generated, that is the bottleneck. And it’s literally a neck. Look at the bottom. One person, one lamp, one sheet at a time.\n\nAnd we cannot, yet, rely on the AI to review its own homework and call it a day. But we, the humans, are now the slowest part of the pipeline. We are the long task on the main thread. Sorry, performance joke, I had to get one in.\n\nSo how do teams deal with it today? Let’s take a look.", "section": ""}, {"id": "coping", "notes": "So every company out there has a strategy for this. Or, let’s be honest, a coping mechanism.\n\n[Click.] Sometimes it’s throwing agents at it to bring you a digest. A summary of the thing you were supposed to read.\n\n[Click.] Sometimes there’s a triaging process, where something decides which pull requests deserve a human being.\n\n[Click.] And then the reviewer bots. An agent leaves a comment, another agent answers the comment, and you, you get forty-seven notifications before your first coffee.\n\nIt’s many forms of “there’s an agent for that”. And look, I don’t necessarily disagree with any of these. Some of them are really, really good. But to me they miss some marks.", "section": "How teams cope today, what those approaches miss, and what it costs us."}, {"id": "misses", "notes": "Three marks, specifically.\n\n[Click.] One. Validation is not a natural part of the process. It gets lost. Where does the proof that this thing works actually live? In a comment? In a CI log nobody opens? It doesn’t have a natural surface.\n\n[Click.] Two. Understanding the changes is often not an easy task. The diff tells you what changed. It’s very bad at telling you why, and what it touches.\n\n[Click.] And three, which is the big one. The pull request itself is often not the right unit of change to triage on, or to base your automations on. We’ll come back to this one, because it’s the heart of the talk.\n\nBut first, let me show you what happens when you just let the bots sort it out.", "section": ""}, {"id": "loop", "notes": "This one is also from the Claude Code team, and I love that they shared it, because it’s the kind of thing most companies would hide.\n\n[Point at the two robots.] Agent author on the left. Agent reviewer on the right. Fix goes over, comment comes back. Fix, comment. Fix, comment. And look at what’s flying over the net. Pluses and minuses. Lines added, lines removed, round after round.\n\nOne pull request, in their CLI project, went back and forth more than fifty times. Overnight. Somebody had to come in the morning and stop it manually.\n\nAnd when they looked at what the reviewer kept flagging, more than half of it, around fifty-nine percent, was code that had been there since the first pass. So it wasn’t finding new bugs. It was finding a few more old ones each round, forever.\n\nSo agents reviewing agents is not the answer on its own. It doesn’t converge unless somebody designs it to converge.", "section": ""}, {"id": "bankrupt", "notes": "[Let the slide land. Count to three.]\n\nWe are all bankrupt. Cognitively.\n\n[Gesture at the head.] That’s us. The pull requests keep pouring in, straight into our heads, faster than anybody can take them in. It’s full. It’s spilling down the back. And notice there’s no face on it. It’s a statue. It just stands there and takes it.\n\nOne of the reasons the reviewer bots are so good, so attractive, is that we want them to take away the burden of responsibility for a codebase that we no longer understand. That’s the honest version. We’re not asking for a second opinion. We’re asking for somebody else to hold the bag.\n\nBut here’s what that misses. We are still responsible for it. And we still should understand it. Not on a line-by-line basis, that ship has sailed, but on a higher level. As a system of changes.\n\nOur products cannot thrive without our careful curation. The agents are not going to care about your product for you.", "section": ""}, {"id": "responsible", "notes": "So here’s the fact we can’t get around. People are still responsible for the changes. That did not move.\n\nThis line is from that same article, from the team that is furthest ahead on this. A person answers for every change that ships, whoever typed it.\n\n[Point at the picture. Let it run a couple of loops.] If you’ve seen Modern Times, you know this scene. One person. One pen. And she’s good at this, she wants to sign every sheet properly. But look at her. She signs one, the next one is already gone, she runs after it, and by the time she’s back there are two more.\n\n[Point at the dial on the wall.] And nobody is turning that down.\n\nThat’s the gap. The responsibility is the same as it always was. The rate of change is now far greater than what one person’s head can take in. We didn’t get slower. The belt got faster.\n\nSo “read faster” is not an answer. Nobody signs their way out of that. The question becomes which sheets need your signature, and what you need in front of you to sign them honestly. And for that, we need to talk about the pull request itself.", "section": ""}, {"id": "primitive", "notes": "The pull request is not the right primitive anymore.\n\nThink about what a pull request is. Look at the two on the left, somewhere in the fifties. One person hands another person one sheet. One sheet. One branch, and at the end of it there’s one box to tick. Approved, or changes requested. For the whole sheet.\n\nThat made total sense when the sheet had two hundred lines on it and a person wrote every one of them. You could hold the whole thing in your head. And it was a conversation. That’s how you checked the work, and that’s how the knowledge moved from one head to another.\n\nNow look at the right. It’s the same sheet, and the same one box. But it’s not one person handing it over anymore, it’s a swarm, and they’re still adding to it while you stand there with the pen. And one of them is very kindly pointing at the box. Just tick it.\n\nAnd what’s on that sheet is not one thing. Some of it is covered by checks, the grey pieces. Nobody needs to look at those. Some of it an agent can review perfectly well, the teal ones. One might want a second opinion, the gold. And then there’s this one piece here, the pink one, right in the middle, where a person really needs to make a call.\n\nAnd when we treat the whole branch as one unit, the pink one gets the same attention as the lockfile. That’s the problem.", "section": "The pull request is the wrong unit, and review becomes a data problem."}, {"id": "data", "notes": "So this is where I landed, after almost a year building in this space.\n\nCode review is no longer a process problem. To me it much more closely resembles a data problem.\n\n[Let them look at the picture.] That’s the same flood of changes. A whole sea of it. Nobody is going to read the sea. But somebody built a lighthouse. And where the beam lands, a few of those sheets connect, and one of them, the pink one, is the one that matters. And the little boats, that’s us, and they’re not reading every wave. They’re steering by the light.\n\nAnd that changes everything about how we should treat it, how we build for it, and how we reason about it. Because when it was a process problem, the answer was more process. More approvals, more checklists, more rules about who reviews what.\n\nWhen it’s a data problem, the questions are different. What’s in the data? What matters in it? And how do I look at it so that I can actually see?\n\nAnd if that sounds familiar to some of you, it should. It’s exactly what we went through with performance. We’ll get there. Let’s start with what matters.", "section": ""}, {"id": "importance", "notes": "Not all code has the same importance. We all know this. We just never built our review process around it.\n\nSo look at this thing on the right. Every paper disc is a part of your codebase, and the threads are how they depend on each other. Most of them are small. A few are big. Watch the big dark one. That’s a change. And the pink is everything that change can reach.\n\nSometimes it’s two discs. Sometimes it’s half the system.\n\n[Click.] So that’s the first dimension. Blast radius. How far does this go if it’s wrong?\n\n[Click.] Second, history. Has this part of the code caused an outage before? Is it a hot path?\n\n[Click.] Third, complexity. Some code is just harder to reason about, and it gets harder over time.\n\n[Click.] And structural importance. Some pieces set the conventions everybody else copies. And now “everybody else” includes the agents, who copy everything.\n\nAll of these are data. And all of them should decide who looks at a change: a check, an agent, or you.", "section": ""}, {"id": "lanes", "notes": "So who should look at it? This is how we think about it in Neuve, and you can steal this for your own team tomorrow, you don’t need my tool for it.\n\nTwo questions. How complex is this piece of the change? And how easy is it to validate?\n\n[Click.] Low complexity, easy to validate. A check covers it, or an agent does. Nobody waits for a person.\n\n[Click.] Low complexity but hard to validate. It arrives with an agent’s review already done, and a person can add judgment if they want to.\n\n[Click.] High complexity, but easy to prove. Hard to write, simple to prove. An agent can take it.\n\n[Click.] And then this corner. Complex, and hard to validate. This is the pink one from the first slide. Here the agent prepares everything for you, it can even ask for changes, but it never approves. A person decides.\n\nAnd then history, outages, blast radius, they can all move a piece from one box to another. The Claude Code team does a version of this too. In their words, the tier is set by the change, not by the author.", "section": ""}, {"id": "verify", "notes": "So the thing that replaces code review as we knew it is no longer about assessing the code.\n\n[Click.]\n\nIt’s about verifying the changes.\n\nAnd that’s a subtle difference, so let me spend a second on it. Assessing the code is “is this a good for-loop”. Verifying the change is “did the thing that was supposed to happen, happen, and can you show me”.\n\n[Point at the picture.] The magnifying glass is on the floor. He’s not reading lines anymore. He’s looking at a machine that runs, and at the evidence next to it. A photo. A recording. A checklist, with one circle still open. That open circle is his job.\n\nThe first one, agents are getting very, very good at. The second one is where we still matter. And to do the second one well, you need to see the change. Not read it. See it.", "section": ""}, {"id": "viz", "notes": "And the solution to this data problem is the same as for every data problem before it. You use the right visualization tools.\n\nSo, for those of you who know me from the performance talks, here’s my home turf. This is a flame chart. And before we had this, a slow page was just, you know, a number and a feeling. “It’s slow.” “Where?” “I don’t know, everywhere?”\n\nThen we drew it. And suddenly you could point.\n\n[Point at the picture.] Look at the left side first. That ball of thread. That’s your trace before anybody drew it. Every thread in there is real, every one goes somewhere, and good luck following a single one. And look at her, she’s not stressed. She’s smiling. Because she’s not going to read the ball. She’s going to weave it. Same thread, and on the loom it turns into this. That’s the flame chart. Time runs left to right, the calls go down. All the teal ones, lots of small tasks, each one with its calls hanging underneath. They’re fine. And then the pink one. Wide, and deep. That’s your long task. That’s the one you’re looking for, that’s where the frame went. And it was in the ball the whole time. Same pink thread. You just couldn’t see it.\n\nWe didn’t make people smarter. We didn’t tell them to read the trace harder. We gave them a picture where the important thing was visible.\n\nCode review has not had its flame chart moment yet. We’re still reading the raw trace, top to bottom, in alphabetical order by file name. Which, if you think about it, is a completely ridiculous way to understand anything.", "section": ""}, {"id": "context", "notes": "So what we need now is a system that attributes change to context.\n\n[Point at the sprout, then follow the roots down.]\n\nThat little sprout is the change. That’s all you see in a diff, the part above the ground. But look at what it grows out of.\n\nThis line changed. Why? Which ticket asked for it? What decision from last May does it contradict? What test proves it? What else depends on it? Where’s the proof that it works? That’s context. And today all of that lives in six different tools and in somebody’s memory, and that somebody is on vacation.\n\n[Click.]\n\nAnd this is not just for us. It’s for the agents too. The models have become very capable of sourcing what they need for a task. But they can still get blindsided, or in the worst case, get lost in the bigger goal.\n\nAnd there’s this temptation now, the “code is throwaway” mentality. Just regenerate it. I feel like that’s wasteful. Agents should be able to use their intelligence with the right tools to source and review the scope of a change on their own.\n\nSo let me show you what I’ve been building.", "section": "Attributing change to context, shown with Neuve’s review desk."}, {"id": "neuve", "notes": "This is Neuve. It’s open source, and the line on the left is the whole pitch: large code changes never felt so small.\n\nSo let’s take a look at what’s on the right, because this is the real thing, not a mock-up. It’s a piece of Neuve’s own work.\n\nThe change is not shown as a pull request. It’s broken into review units, pieces grouped by responsibility. And you see that little pink label at the top? Human-required. Out of everything in that change, this is the piece that needs a person. Not two thousand lines. One decision.\n\nAnd it opens with how the behaviour changed, in plain words. Before: every render handed out new attachment actions. After: the first ones are kept and reused. And those underlined phrases point at the code that does it.\n\nThen the words you might not know, explained. Attachment actions. Drop target. So you can follow it even when this isn’t your corner of the codebase.\n\nThat’s the context, attributed to the change. Before you read a single line of code.", "section": ""}, {"id": "desk-b", "notes": "So the review desk has one dial, with four stops. And the dial is there for two reasons.\n\nThe first one is signal to noise. A diff is mostly noise. The dial lets you turn up the signal, as much as you need for this change, today.\n\nAnd the second one I care about a lot. It lets you check the facts against the scope even when you don’t know the stack. Maybe this isn’t your stack. Maybe you don’t write React. You can still tell whether it did what the ticket asked. You don’t have to read the language to validate the change.\n\nFacts. For when you know this code well, and the facts are all the signal you need.\n\nBriefed. You get a short briefing first, what changed, in plain words, and every claim in it is cited.\n\nExplained. On top of that, how the behaviour changed. Before, and after. Each stop adds a bit more explanation around the same cited facts.\n\nAnd Guided. At this stop the diff actually steps aside, and what you get is what “done” means for this ticket, item by item, with a suggested review.\n\nAnd here’s the important part. The dial changes how much is explained, not what is true. It never changes the facts, it never changes which pieces are yours to decide, and it never decides for you. Same data, different zoom level. Like a flame chart.", "section": ""}, {"id": "proof", "notes": "And this is the Guided stop. I want you to look at two words: “Done when”.\n\nRemember the first thing that was missing? Validation has no natural surface. This is the surface.\n\nThe agent that does the work reads the scope first. What does done mean for this ticket? And as it works, it records proof. Not “I’m done, trust me”. Logs, a test run, a screenshot.\n\nAnd then, when the change gets to you, each item has one of three states.\n\n[Click.] Done. With the lines that do it.\n\n[Click.] Not done. The ticket asked for it and the change doesn’t do it. A cancelled request still waits, in this example.\n\n[Click.] And my favourite. No evidence. The code might be perfectly fine. But no test forces that path, so nobody actually knows. And “nobody knows” is exactly the kind of thing a person should be told.\n\nThe Claude Code team says the same thing in their article. One of the jobs that stays human is verifying proofs.", "section": ""}, {"id": "dogfood", "notes": "And I’m not going to stand here and tell you to do something I don’t do. So this is how Neuve itself gets built. With Neuve.\n\n[Click.] Every piece of work has one implementer. An agent. And the first thing it does is read the scope.\n\n[Click.] And one independent reviewer. A separate session, fresh context, it has not seen the implementer’s reasoning. Because an agent that is handed your hypothesis will very happily confirm it for you.\n\n[Click.] And then me. One person. And I only get called for the pieces that are human-required. Everything else I can go and look at if I want, but nobody is waiting on me.\n\nAnd there’s one rule I’d put on a t-shirt. Approval comes from review. Never from a green check, never from a ticket moving to done.\n\n[Point at the two of them.] And yes, that’s why they finally get to sleep.\n\nBut you’ll notice something. I said one person. And real teams have more than one person.", "section": ""}, {"id": "multiplayer", "notes": "Real teams have more than one person. And now, a lot more than one agent.\n\nSo look at this room for a second. Three people. A handful of robots. One table. And they’re all working on the same sheet, at the same time. Somebody is pointing at the pink piece, and everybody can see it.\n\n[Give them a moment to find things. There’s one agent at the back who has clearly found a pattern in the pinboard and needs everybody to hear about it. We’ve all had that agent. And somebody outside the window is not convinced by any of this. And our little friend has the best seat at the table.]\n\nThat’s where this is going. Everything I showed you so far is one person and their agents. A single-player game. And single-player review already breaks at sixty pull requests a week.\n\nThe next thing, the thing I’m most curious about right now, is multiplayer. Several people, many agents, one room. And what does review even mean when the reviewer, the author, and a few agents are all at the same table while the work is happening?\n\nSo let me show you three places where I’m seeing this take shape.", "section": "Where people and agents review together, in shared rooms."}, {"id": "ace", "notes": "The first one is Ace. It’s an open source project that came out of GitHub Next, and it’s the one I know best, because I build on top of it.\n\nThe idea is a channel. Like a chat channel, but for work.\n\n[Click.] It has threads, and threads are where people write.\n\n[Click.] It has a work log. And the work log is read-only for you. It’s written by the agents. So you always have a place to see what they actually did, separate from what you all said.\n\n[Click.] Every chat gets its own work lane. Its own branch, its own worktree. So five agents are not stepping on each other in the same folder. If you’ve tried that, you know. It’s like five people cooking in a kitchen the size of a Stockholm apartment.\n\n[Click.] And the part I added. A Review tab. The same review desk you just saw, living inside the channel.\n\nSo review stops being a page you go to after. It’s in the room.", "section": ""}, {"id": "board", "notes": "The second one is very fresh. Vercel announced this in November 2026, as an experiment. It’s called Board.\n\nAnd what I find interesting is that they arrived at the same shape from a completely different direction. They had a swarm of security agents, and they needed somewhere for them to coordinate. And what they built is a message board. Channels and threads.\n\n[Click.] An agent claims a task, posts updates, and when it’s done it literally asks, “can I get a review?”, with the pull request, in the thread. And it works across harnesses. Claude Code, Codex, whatever you run.\n\n[Click.] And it syncs both ways with Slack and GitHub. So the people don’t have to move. They answer where they already are.\n\n[Click.] And they say that v0’s software factory, rebuilt on top of this, now merges over fifty percent of pull requests. That’s their sentence, I’m quoting the announcement.\n\nSo again. The thread is the unit. Not the pull request. The report, the findings, the fix and the review all live in one place.", "section": ""}, {"id": "poteto", "notes": "And the third one is a person. If you’ve been anywhere near this topic in the last months, you’ve seen poteto. Lauren Tan. She was on the React Compiler core team, and the title of her talk alone deserves a slide: All code is slop, except mine.\n\n[Click.] Her team shipped around eleven thousand pull requests to production in a month.\n\n[Click.] And the revert rate stayed at about half a percent. One in two hundred.\n\n[Click.] And the way she gets there is a pyramid, where human review is the last layer. First you fix the codebase, so the wrong thing is hard to write. Then static checks. Then verification, where the agent runs the thing and hands you recordings and screenshots. Then written rules. And only then, a person.\n\nEvery time she corrects an agent, she turns the correction into a check. Not another line in a markdown file.\n\nAnd notice what the human looks at, at the end. Not the code. The evidence. Proofs. Same conclusion, third time, three different companies.\n\n[If you want to add it: I use her pstack in my own work.]", "section": ""}, {"id": "open-channel", "notes": "And this brings us back to the Claude Code team one last time, because there’s a small paragraph near the end of that article that I think is the most important one.\n\n[Let them recognise the meme. Give it a second.]\n\nYou know this picture. Two paths. One goes to the nice little house in the sun. The other one goes up the cliff, to a locked gate, in a thunderstorm, with a pile of paper nobody is ever going to read.\n\nThey work in open channels. Anybody can see what’s being built while it’s being built. And when somebody sees a change going down the wrong path, they say it right there, early, in the thread. That’s the signpost. You’re still standing at the fork. And the author closes the pull request, or changes direction. And because the code was cheap to write, nobody cries about it.\n\nCompare that with what we do. We wait until two thousand lines are finished, and then we leave a blocking comment at the very end. That’s the gate at the top of the cliff. That’s the most expensive possible moment to disagree.\n\n[Click.]\n\nSo review moves into the conversation. While the work is still cheap to change. That’s what multiplayer buys you. Not more reviewers. Earlier ones.", "section": ""}, {"id": "takeaways", "notes": "So, if you take four things home with you. And those of you who saw my performance talk know I like to end on four verbs.\n\n[Click.] Scope. Say what done means before the work starts. For the agent and for you.\n\n[Click.] Prove. Ask for evidence, not for a claim. “It works” is a claim. A recording is evidence.\n\n[Click.] Route. Let the change decide who looks at it. Not the author, not the size of the diff. A check, an agent, or a person, based on what the change actually touches.\n\n[Click.] And verify. When it’s your turn, don’t read lines. Read the changes as a system.\n\nScope, prove, route, verify. And repeat, because none of this is a one-off, it’s a process you tune, just like any other governance.\n\nYou can do all four tomorrow without buying anything. I just happen to think they’re nicer with the right tool.", "section": "What to take home."}, {"id": "thanks", "notes": "So that was about it.\n\nWe started with a lie we tell ourselves, that we read every line. And I hope that by now you agree we don’t have to keep telling it. We don’t need to read every line. We need to know which lines are ours, we need to see the change and not just the diff, and we need to do it together, in the same room as the agents doing the work.\n\nI wrote an article about all of this, “Code review is now a data problem”, it’s on my profile. Neuve is open source, it’s at neuve dot ai. And I’m collecting feedback, so if code review hurts at your company, and I know it does, please come and find me after. I really, really want to hear where it hurts.\n\nThank you very much. My name is Vinicius, and have a great rest of the evening.", "section": ""}]</script>
+<script src="player.js"></script>
+</body>
+</html>
