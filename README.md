@@ -2,7 +2,7 @@
 
 Slides for Vinicius Dallacqua's talk at sthlm.js: agents write code faster than anyone can read it, why the pull request no longer fits, and what code review becomes.
 
-Live at **https://neuveai.github.io/talk-code-reviews/**
+Live at **https://neuveai.github.io/reviews-revised/**
 
 ## Presenting
 
