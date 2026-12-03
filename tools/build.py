@@ -52,12 +52,9 @@ for sid in deck["order"]:
     raw = (SRC / f"project/slides/{sid}.html").read_text().strip()
     if re.match(r"<section[^>]*\shidden[\s>]", raw):
         continue  # the share card: only for link previews
-    notes = ""
-    m = re.search(r"<aside>(.*?)</aside>", raw, re.S)
-    if m:
-        notes = m.group(1).strip()
-        raw = raw[: m.start()] + raw[m.end():]
-    slides.append({"id": sid, "html": rewrite(raw), "notes": notes})
+    # Speaker notes stay in the deck; the public site ships none.
+    raw = re.sub(r"<aside>.*?</aside>", "", raw, flags=re.S)
+    slides.append({"id": sid, "html": rewrite(raw), "notes": ""})
 
 sections = {v["start"]: v["description"] for v in deck.get("sections", {}).values()}
 fonts_href = next(iter(deck.get("faces", {}).values()), {}).get("href", "")
